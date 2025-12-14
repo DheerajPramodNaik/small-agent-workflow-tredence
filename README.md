@@ -50,7 +50,7 @@
 
 - **Step 4:**  Once you have the **GRAPH_ID**, make a POST request to the following API `http://127.0.0.1:8000/graph/run/<GRAPH_ID>` to run the LangGraph workflow. This will run the workflow and execute the steps defined in the code. After the execution, it will move the result of each execution step to the mongo collection _runs_ and return this result along with a **RUN_ID**, which will also be stored in the collection corresponding to that document.
 
-***Request Format***
+&emsp;***Request Format***
 ```json
 {
     "input_text": "<A_LONG_PARAGRAPH_IDEALLY_GREATER_THAN_100_WORDS>",
@@ -58,7 +58,7 @@
 }
 ```
 
-***Response Format***
+&emsp;***Response Format***
 ```json
 {
     "graph_id": "<GRAPH_ID>",
@@ -76,7 +76,7 @@
 
 - **Step 5:** If you want to check the status of an old execution, you can do it using the **RUN_ID**, by calling the following GET API from Postman application `http://127.0.0.1:8000/graph/state/<RUN_ID>`. This API will query **RUN_ID** in the _runs_ collection in mongo and give the data directly from mongo, without the need to execute the flow once again.
 
-***Response Format***
+&emsp;***Response Format***
 ```json
 {
     "graph_id": "<GRAPH_ID>",
